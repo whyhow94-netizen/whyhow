@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matematik Tahun 4: Bentuk Lazim & Penerangan Detail</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #FF6B6B; 
+            --secondary: #4D96FF; 
+            --success: #6BCB77; 
+            --warning: #FFD93D; 
+            --dark: #2C3E50;
+            --light-bg: #F0F4F8;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark);
+            line-height: 1.8;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--secondary), #6C5CE7);
+            color: var(--white);
+            padding: 3rem 1.5rem;
+            text-align: center;
+            border-bottom: 8px solid var(--warning);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p.author {
+            margin-top: 1.5rem;
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.25);
+            padding: 0.4rem 1.2rem;
+            border-radius: 20px;
+            font-size: 1rem;
+            font-weight: 700;
+        }
+
+        nav {
+            background-color: var(--dark);
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 0.8rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.3rem 1rem;
+            border-radius: 10px;
+        }
+
+        nav a:hover { background-color: var(--primary); }
+
+        .container {
+            max-width: 950px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .topic-section {
+            background-color: var(--white);
+            border-radius: 25px;
+            padding: 2.5rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .simulator-panel {
+            background-color: #F8FAFC;
+            border: 2px dashed #CBD5E1;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+        }
+
+        .input-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .input-row input {
+            padding: 0.7rem 1rem;
+            font-size: 1.2rem;
+            border: 2px solid #CBD5E1;
+            border-radius: 10px;
+            width: 160px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .btn-calc {
+            color: white;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .darab .btn-calc { background-color: var(--primary); }
+        .bahagi .btn-calc { background-color: var(--secondary); }
+
+        /* BUKU PETAK MATEMATIK */
+        .math-notebook {
+            background-color: #FCFDF9;
+            border: 2px solid #94A3B8;
+            padding: 2rem;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            margin-top: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            overflow-x: auto;
+        }
+
+        .math-table {
+            border-collapse: collapse;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 2.2rem;
+            font-weight: bold;
+        }
+
+        .math-table td {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            vertical-align: middle;
+            border: 1px solid #E2E8F0;
+        }
+
+        .math-table tr.line-top td { border-bottom: 3px solid #000; }
+        .math-table tr.line-double td { border-bottom: 3px double #000; }
+        .math-table td.roof { border-top: 4px solid #000; }
+        .math-table td.wall { border-left: 4px solid #000; }
+
+        .carry-num { color: var(--primary); font-size: 1.3rem; }
+        .ans-num { color: #16A34A; }
+        .minus-sign { color: #EF4444; }
+
+        /* PANEL PENERANGAN DETAIL */
+        .explanation-title {
+            margin-top: 2rem;
+            font-size: 1.4rem;
+            color: var(--dark);
+            border-left: 5px solid #6C5CE7;
+            padding-left: 10px;
+        }
+
+        .explanation-wrapper {
+            margin-top: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .explanation-node {
+            background-color: #FFF;
+            border: 1px solid #E2E8F0;
+            padding: 1.2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .explanation-node strong {
+            color: #4F46E5;
+        }
+
+        .output-box { display: none; }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--dark);
+            color: #A0AEC0;
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Bentuk Lazim Darab dan Bahagi</h1>
+        <p>Matematik Tahun 4: Unit Nombor dan Operasi</p>
+        <p class="author">Oleh: Siti Nursyafiqah binti Abdul Ghani (P172214)</p>
+    </header>
+
+    <nav>
+        <a href="#darab">Bentuk Lazim Darab</a>
+        <a href="#bahagi">Bentuk Lazim Bahagi</a>
+    </nav>
+
+    <main class="container">
+
+        <section id="darab" class="topic-section darab">
+            <h2>Simulasi Bentuk Lazim Darab ✖</h2>
+            <div class="simulator-panel">
+                <div class="input-row">
+                    <input type="number" id="numDarab" value="2143">
+                    <span>×</span>
+                    <input type="number" id="pendarab" value="4" max="9" min="1">
+                    <button class="btn-calc" onclick="binaBentukLazimDarab()">Kira & Terangkan! ⚡</button>
+                </div>
+
+                <div id="boxDarab" class="output-box">
+                    <h3 style="text-align: center; color: var(--primary);">Jalan Kerja Bentuk Lazim:</h3>
+                    <div class="math-notebook">
+                        <table class="math-table" id="tableDarab"></table>
+                    </div>
+
+                    <h4 class="explanation-title">Penerangan Langkah demi Langkah (Cara Mengira):</h4>
+                    <div id="peneranganDetailDarab" class="explanation-wrapper"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="bahagi" class="topic-section bahagi">
+            <h2> Simulasi Bentuk Lazim Bahagi ➗</h2>
+            <div class="simulator-panel">
+                <div class="input-row">
+                    <input type="number" id="numBahagi" value="848">
+                    <span>÷</span>
+                    <input type="number" id="pembahagi" value="4" max="9" min="1">
+                    <button class="btn-calc" onclick="binaBentukLazimBahagi()">Kira & Terangkan! ⚡</button>
+                </div>
+
+                <div id="boxBahagi" class="output-box">
+                    <h3 style="text-align: center; color: var(--secondary);">Jalan Kerja Rumah Bahagi:</h3>
+                    <div class="math-notebook">
+                        <table class="math-table" id="tableBahagi"></table>
+                    </div>
+
+                    <h4 class="explanation-title">Penerangan Langkah demi Langkah (Cara Mengira):</h4>
+                    <div id="peneranganDetailBahagi" class="explanation-wrapper"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portal Matematik Visual | Cikgu Siti Nursyafiqah (P172214)</p>
+    </footer>
+
+    <script>
+        function binaBentukLazimDarab() {
+            const topStr = document.getElementById('numDarab').value.trim();
+            const bottomStr = document.getElementById('pendarab').value.trim();
+            if(!topStr || !bottomStr) return;
+
+            const topLen = topStr.length;
+            const pendarabNum = parseInt(bottomStr);
+            const ansStr = (parseInt(topStr) * pendarabNum).toString();
+            const ansLen = ansStr.length;
+            
+            const totalCols = Math.max(topLen, ansLen) + 1; 
+            const table = document.getElementById('tableDarab');
+            table.innerHTML = ""; 
+
+            let carries = new Array(totalCols).fill("");
+            let textSteps = [];
+            let baki = 0;
+            let tempTop = topStr.split("").reverse();
+            const namaRumah = ["Sa", "Puluh", "Ratus", "Ribu", "Puluh Ribu"];
+
+            // PENGIRAAN DAN PENERANGAN TEXT LOGIK
+            for(let i=0; i<tempTop.length; i++) {
+                let digit = parseInt(tempTop[i]);
+                let hasilAsal = digit * pendarabNum;
+                let hasilAkhir = hasilAsal + baki;
+                
+                let huraian = `<strong>Langkah ${i+1} (Rumah ${namaRumah[i] || 'Seterusnya'}):</strong><br>`;
+                huraian += `Mula-mula, darabkan angka di rumah ${namaRumah[i]} iaitu <code>${digit} × ${pendarabNum} = ${hasilAsal}</code>.`;
+                
+                if(baki > 0) {
+                    huraian += ` Kemudian, tambahkan nilai baki <code>+${baki}</code> yang dibawa naik dari langkah sebelum ini, menjadikannya <code>${hasilAkhir}</code>.`;
+                }
+
+                if(hasilAkhir >= 10 && i < tempTop.length - 1) {
+                    let simpanBawah = hasilAkhir % 10;
+                    let naikAtas = Math.floor(hasilAkhir / 10);
+                    carries[totalCols - 2 - i] = "+" + naikAtas;
+                    baki = naikAtas;
+                    huraian += `<br>➡️ Kerana nilainya melebihi 9, tulis nombor <strong>${simpanBawah}</strong> di bawah petak rumah ${namaRumah[i]} dan bawa naik <strong>+${naikAtas}</strong> ke atas rumah jiran sebelah kiri.`;
+                } else {
+                    baki = 0;
+                    huraian += `<br>➡️ Tulis terus nombor <strong>${hasilAkhir}</strong> di bawah petak jawapan.`;
+                }
+                textSteps.push(huraian);
+            }
+
+            // REKA BENTUK GRID JAWAPAN
+            let tr1 = "<tr>";
+            for(let i=0; i<totalCols; i++) tr1 += `<td class="carry-num">${carries[i]}</td>`;
+            tr1 += "</tr>";
+
+            let tr2 = "<tr><td></td>"; 
+            let diff = totalCols - 1 - topLen;
+            for(let i=0; i<diff; i++) tr2 += "<td></td>";
+            for(let i=0; i<topLen; i++) tr2 += `<td>${topStr[i]}</td>`;
+            tr2 += "</tr>";
+
+            let tr3 = `<tr class="line-top"><td>×</td>`;
+            for(let i=0; i<totalCols-2; i++) tr3 += "<td></td>";
+            tr3 += `<td>${bottomStr}</td></tr>`;
+
+            let tr4 = `<tr class="line-double"><td></td>`;
+            let diffAns = totalCols - 1 - ansLen;
+            for(let i=0; i<diffAns; i++) tr4 += "<td></td>";
+            for(let i=0; i<ansLen; i++) tr4 += `<td class="ans-num">${ansStr[i]}</td>`;
+            tr4 += "</tr>";
+
+            table.innerHTML = tr1 + tr2 + tr3 + tr4;
+
+            // CETAK PENERANGAN DETAIL DARAB
+            let penPanel = document.getElementById('peneranganDetailDarab');
+            penPanel.innerHTML = textSteps.map(s => `<div class="explanation-node">${s}</div>`).join("");
+
+            document.getElementById('boxDarab').style.display = "block";
+        }
+
+        function binaBentukLazimBahagi() {
+            const dividendStr = document.getElementById('numBahagi').value.trim();
+            const divisorStr = document.getElementById('pembahagi').value.trim();
+            if(!dividendStr || !divisorStr) return;
+
+            const divisor = parseInt(divisorStr);
+            const table = document.getElementById('tableBahagi');
+            table.innerHTML = "";
+
+            let rowsHtml = "";
+            let len = dividendStr.length;
+            let ansStr = Math.floor(parseInt(dividendStr) / divisor).toString();
+            while(ansStr.length < len) ansStr = "0" + ansStr;
+
+            // BARIS JAWAPAN & RUMAH BAHAGI
+            let tr1 = "<tr><td></td><td></td>";
+            for(let i=0; i<len; i++) tr1 += `<td class="ans-num">${ansStr[i] === '0' && i===0 ? '' : ansStr[i]}</td>`;
+            rowsHtml += tr1 + "</tr>";
+
+            let tr2 = `<tr><td>${divisorStr}</td><td class="wall"></td>`;
+            for(let i=0; i<len; i++) tr2 += `<td class="roof">${dividendStr[i]}</td>`;
+            rowsHtml += tr2 + "</tr>";
+
+            let baki = 0;
+            let textSteps = [];
+
+            // PENGIRAAN DAN PENERANGAN TEXT LOGIK BAHAGI
+            for(let i=0; i<len; i++) {
+                let digit = parseInt(dividendStr[i]);
+                let nilaiBawa = (baki * 10) + digit;
+                let hasilDigit = Math.floor(nilaiBawa / divisor);
+                let nilaiTolak = hasilDigit * divisor;
+                let bakiLama = baki;
+                baki = nilaiBawa % divisor;
+
+                let huraian = `<strong>Langkah ${i+1}:</strong><br>`;
+                if (bakiLama > 0) {
+                    huraian += `Bawa turun angka <code>${digit}</code> dan gabungkan bersama sisa baki sebelum ini (${bakiLama}) menjadi nilai <code>${nilaiBawa}</code>.`;
+                } else {
+                    huraian += `Fokus pada angka <code>${nilaiBawa}</code> di dalam rumah.`;
+                }
+                
+                huraian += `<br>Semak sifir ${divisor}. Cari berapa kali ${divisor} muat dalam nilai ${nilaiBawa}. Nilai terhampir ialah <code>${hasilDigit} × ${divisor} = ${nilaiTolak}</code>.`;
+                huraian += `<br>➡️ Tulis angka <strong>${hasilDigit}</strong> di atas bumbung jawapan, kemudian lakukan penolakan di bawah petak: <code>${nilaiBawa} - ${nilaiTolak} = Baki ${baki}</code>.`;
+                textSteps.push(huraian);
+
+                // Tambah Baris Tolak & Baki ke HTML Grid
+                let trTolak = `<tr><td class="minus-sign">-</td><td></td>`;
+                for(let j=0; j<len; j++) trTolak += (j === i) ? `<td>${nilaiTolak}</td>` : `<td></td>`;
+                rowsHtml += trTolak + "</tr>";
+
+                let IsLast = (i === len - 1);
+                let trBaki = IsLast ? `<tr class="line-double">` : `<tr class="line-top">`;
+                trBaki += `<td></td><td></td>`;
+                for(let j=0; j<len; j++) {
+                    if(j === i) trBaki += `<td>${baki}</td>`;
+                    else if (j === i + 1 && !IsLast) trBaki += `<td style="color:#94A3B8;">${dividendStr[j]}</td>`;
+                    else trBaki += `<td></td>`;
+                }
+                rowsHtml += trBaki + "</tr>";
+            }
+
+            table.innerHTML = rowsHtml;
+
+            // CETAK PENERANGAN DETAIL BAHAGI
+            let penPanel = document.getElementById('peneranganDetailBahagi');
+            penPanel.innerHTML = textSteps.map(s => `<div class="explanation-node">${s}</div>`).join("");
+
+            document.getElementById('boxBahagi').style.display = "block";
+        }
+    </script>
+</body>
+</html>
